@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Daily Sales Dashboard</title>
+    <style>
+        body { font-family: Arial; background: #e9e9e9; padding: 20px; }
+
+        .container {
+            width: 400px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .topbar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        input { width: 100%; padding: 10px; margin: 8px 0; }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #FF5722;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .logout{
+            width:auto;
+            padding:6px 10px;
+            background:#444;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 15px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background: #f44336;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="topbar">
+        <div>
+            <h2>Daily Sales Tracker</h2>
+            <p id="date"></p>
+        </div>
+
+        <button class="logout" onclick="logout()">Logout</button>
+    </div>
+
+    <input id="item" placeholder="Item name">
+    <input id="qty" type="number" placeholder="Quantity sold">
+    <input id="price" type="number" placeholder="Price">
+
+    <button onclick="addSale()">Add Sale</button>
+
+    <h3>Total Sales: ₹<span id="total">0</span></h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Qty</th>
+                <th>Price</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+    </table>
+
+</div>
+
+<script>
+
+let totalSales = 0;
+
+// show today's date
+let today = new Date();
+document.getElementById("date").innerText =
+"Date: " + today.toLocaleDateString();
+
+function addSale() {
+
+    let item = document.getElementById("item").value;
+    let qty = Number(document.getElementById("qty").value);
+    let price = Number(document.getElementById("price").value);
+
+    if (item === "" || qty <= 0 || price <= 0) {
+        alert("Enter valid details");
+        return;
+    }
+
+    let subtotal = qty * price;
+    totalSales += subtotal;
+
+    document.getElementById("total").innerText = totalSales;
+
+    let row = `
+        <tr>
+            <td>${item}</td>
+            <td>${qty}</td>
+            <td>${price}</td>
+            <td>${subtotal}</td>
+        </tr>
+    `;
+
+    document.getElementById("tableBody").innerHTML += row;
+
+    document.getElementById("item").value = "";
+    document.getElementById("qty").value = "";
+    document.getElementById("price").value = "";
+}
+
+function logout(){
+    alert("Logged out successfully");
+
+    // if you have login page
+    // window.location.href="login.html";
+}
+
+</script>
+
+</body>
+</html>

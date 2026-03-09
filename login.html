@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    margin:0;
+    height:100vh;
+
+    /* background image */
+    background:url("https://images.unsplash.com/photo-1503264116251-35a269479413") no-repeat center center/cover;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* login card */
+.box{
+    width:320px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+    padding:30px;
+    border-radius:12px;
+    text-align:center;
+    color:white;
+}
+
+/* heading */
+.box h2{
+    margin-bottom:20px;
+}
+
+/* inputs */
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:6px;
+    outline:none;
+}
+
+/* login button */
+button{
+    width:100%;
+    padding:12px;
+    background:#4CAF50;
+    color:white;
+    border:none;
+    border-radius:6px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#45a049;
+}
+
+/* link */
+a{
+    color:#fff;
+    text-decoration:underline;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Login</h2>
+
+<input id="loginUser" placeholder="Username">
+<input id="loginPass" type="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+<p>No account? <a href="signup.html">Sign up</a></p>
+
+</div>
+
+<script>
+
+function login(){
+
+let user=document.getElementById("loginUser").value;
+let pass=document.getElementById("loginPass").value;
+
+if(user===localStorage.getItem("user") &&
+   pass===localStorage.getItem("pass")){
+
+   window.location.href="dashboard.html";
+
+}else{
+
+   alert("Invalid login");
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
